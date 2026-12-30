@@ -9,7 +9,7 @@ export const pages = h => [
   kw: '灵动云优势,灵动云怎么样,灵动云特点,灵动云IPLC,灵动云机场',
   h1: '灵动云六大核心优势，逐条拆开说',
   lede: '首页用六张卡片概括了灵动云的优势。这一页把每一条展开：依据是什么，对你意味着什么，怎么自己核对。',
-  rel: ['/pricing/', '/clients/', '/guide/zhuanxian-iepl-iplc.html', '/about/'],
+  rel: ['/pricing/', '/clients/', '/guide/zhuanxian-iepl-iplc/', '/about/'],
   body: `
 <h2 id="tiers">一、四阶流量：档位之间差多少</h2>
 <p>灵动云的常规套餐只有四档，相邻两档的流量相差两到三倍。档位少、跨度大，选的时候不容易纠结。</p>
@@ -19,7 +19,7 @@ ${h.t('四档流量与典型用法', ['档位', '月流量', '相对上一档', 
   ['破晓', '700GB', '约 2.3 倍', '¥100', '每天高清视频、多设备'],
   ['凌霄', '1500GB', '约 2.1 倍', '¥180', '家庭或小团队共用'],
 ])}
-<p><strong>怎么核对：</strong>先月付一个月，在用户中心看实际用了多少 GB，再决定留在哪一档。估算方法见<a href="/guide/chuhai-liuliang-zhangben.html">一周流量账本</a>。</p>
+<p><strong>怎么核对：</strong>先月付一个月，在用户中心看实际用了多少 GB，再决定留在哪一档。估算方法见<a href="/guide/chuhai-liuliang-zhangben/">一周流量账本</a>。</p>
 
 <h2 id="cycles">二、四期付费：到底省多少钱</h2>
 <p>四档套餐用同一条规则：季付约 95 折，半年付约 9 折，年付约 85 折。换成具体金额是这样：</p>
@@ -39,7 +39,7 @@ ${h.t('相对逐月付节省的金额', ['套餐', '季付省', '半年付省', 
 <li>适合：用量不大，但看重语音通话、远程桌面这类对延迟敏感的用法。</li>
 <li>不适合：每天看高清视频或多人共用，70GB 不够。</li>
 </ul>
-<p>专线和普通线路差在哪一段，见<a href="/guide/zhuanxian-iepl-iplc.html">专线机场怎么看</a>。</p>
+<p>专线和普通线路差在哪一段，见<a href="/guide/zhuanxian-iepl-iplc/">专线机场怎么看</a>。</p>
 
 <h2 id="custom">四、专属定制：价位与线路怎么来的</h2>
 <p>穿云不是从通用套餐里拆出来的一档。它的价位和节点线路是定制的：按注册与购买人数，为用户准备专属价位和专线节点。名额与开放情况以用户中心显示为准，本站不预告、不承诺。</p>
@@ -74,7 +74,7 @@ ${h.cta('先月付一个月，自己验证', '拂风 100GB，¥20/月。合用�
   kw: '灵动云套餐,灵动云价格,灵动云套餐价格,灵动云多少钱,灵动云年付,灵动云穿云',
   h1: '灵动云套餐价格表',
   lede: '五档套餐、四种付费周期的全部价格都在这一页。先看总表，再看折月价，最后按三步选档。',
-  rel: ['/features/', '/tutorials/', '/guide/pianyi-gaoduan-xingjiabi.html', '/faq/'],
+  rel: ['/features/', '/tutorials/', '/guide/pianyi-gaoduan-xingjiabi/', '/faq/'],
   body: `
 <h2 id="table">全部价格总表</h2>
 ${h.t('灵动云套餐价格总表（人民币）', ['套餐', '流量', '月付', '季付', '半年付', '年付'], [
@@ -114,7 +114,7 @@ ${h.t('各周期折月价（元/月）', ['套餐', '月付', '季付折月', '�
 <li><strong>选刚好高于实际用量的一档。</strong>留 20% 到 30% 余量应付偶尔的高峰。</li>
 <li><strong>合用后再换长周期。</strong>年付比逐月付省 15%。</li>
 </ol>
-<p>想用「每 GB 单价」横向比较不同服务，方法见<a href="/guide/pianyi-gaoduan-xingjiabi.html">便宜机场还是高端机场</a>。</p>
+<p>想用「每 GB 单价」横向比较不同服务，方法见<a href="/guide/pianyi-gaoduan-xingjiabi/">便宜机场还是高端机场</a>。</p>
 
 <h2 id="notes">购买前要知道的三件事</h2>
 <ul>
@@ -134,7 +134,7 @@ ${h.cta('选好了就去开通', '注册不收费。套餐、剩余流量与到�
   kw: '灵动云客户端,灵动云下载,灵动云客户端下载,灵动云Clash,灵动云Shadowrocket,灵动云小火箭,灵动云iOS',
   h1: '灵动云客户端生态与获取方式',
   lede: '先看总表找到自己的设备，再看对应小节。每个客户端都写明从哪里获取、需不需要订阅链接。',
-  rel: ['/tutorials/', '/security/', '/guide/clash-shadowrocket-v2rayn.html', '/faq/'],
+  rel: ['/tutorials/', '/security/', '/guide/clash-shadowrocket-v2rayn/', '/faq/'],
   body: `
 <h2 id="overview">客户端总表</h2>
 ${h.t('灵动云可用的客户端', ['客户端', '支持系统', '获取来源', '需要订阅链接'], [
@@ -186,7 +186,7 @@ ${h.chips([['windows', 'Windows'], ['apple', 'macOS'], ['android', 'Android'], [
 
 <h2 id="source">安装来源提醒</h2>
 <p>不要安装网盘、聊天群里流传的「破解版」「汉化版」客户端。上面提到的第三方软件属于各自的开发者，与灵动云没有合作、授权或认证关系。</p>
-<p>装好之后怎么连接，见<a href="/tutorials/">开通教程</a>；三类客户端的区别，见<a href="/guide/clash-shadowrocket-v2rayn.html">Clash、小火箭、V2rayN 各配什么样的机场</a>。</p>`,
+<p>装好之后怎么连接，见<a href="/tutorials/">开通教程</a>；三类客户端的区别，见<a href="/guide/clash-shadowrocket-v2rayn/">Clash、小火箭、V2rayN 各配什么样的机场</a>。</p>`,
 },
 
 /* ============================ 开通教程 ============================ */
@@ -328,7 +328,7 @@ ${h.cta('从第一步开始', '注册账号不收费，几分钟可以走完四�
   kw: '灵动云使用场景,灵动云加速器,灵动云可用平台,灵动云YouTube,灵动云外贸,灵动云选哪个套餐',
   h1: '灵动云使用场景与可用平台',
   lede: '六类场景，每一类写明常用哪些平台、流量大概怎么算、对应哪一档。图标只表示常见用途，可用性说明在页面末尾。',
-  rel: ['/pricing/', '/guide/chuhai-liuliang-zhangben.html', '/features/', '/faq/'],
+  rel: ['/pricing/', '/guide/chuhai-liuliang-zhangben/', '/features/', '/faq/'],
   body: `
 <h2 id="study">一、资料检索与学习</h2>
 ${h.chips([['google', 'Google'], ['googlescholar', 'Google 学术'], ['wikipedia', 'Wikipedia'], ['github', 'GitHub'], ['stackoverflow', 'Stack Overflow'], ['coursera', 'Coursera']])}
@@ -368,7 +368,7 @@ ${h.t('常见用途每小时消耗（估算）', ['用途', '每小时约', '对
   ['1080p 视频', '约 2.5GB', '不敏感'],
   ['4K 视频', '7GB 以上', '不敏感'],
 ])}
-<p>三类人一周的完整账目，见<a href="/guide/chuhai-liuliang-zhangben.html">一周流量账本</a>。各档价格见<a href="/pricing/">套餐价格表</a>。</p>
+<p>三类人一周的完整账目，见<a href="/guide/chuhai-liuliang-zhangben/">一周流量账本</a>。各档价格见<a href="/pricing/">套餐价格表</a>。</p>
 
 <h2 id="platforms">可用性说明</h2>
 <p>能否访问某个平台、能看到什么画质，取决于所选节点和平台自身的地区政策，本站不逐一保证。上面的名称与图标是各自所有者的商标，仅用于说明用途，与灵动云没有合作、赞助或认可关系。请遵守你所在地和业务所在地的法律法规。</p>
@@ -387,7 +387,7 @@ ${h.t('常见用途每小时消耗（估算）', ['用途', '每小时约', '对
   body: `
 <h2 id="what">灵动云是什么</h2>
 <p>灵动云（Lingdongyun）是一项按流量订阅的网络加速服务。用户注册账号、选择套餐后，通过客户端连接到灵动云的节点。</p>
-<p>中文互联网上对这类服务有几种习惯叫法，所以你会看到灵动云机场、灵动云VPN、灵动云梯子这些说法。它们指的是同一项服务，套餐和价格没有区别。这些叫法的来历，见<a href="/guide/kexue-shangwang-cidian.html">科学上网工具小词典</a>。</p>
+<p>中文互联网上对这类服务有几种习惯叫法，所以你会看到灵动云机场、灵动云VPN、灵动云梯子这些说法。它们指的是同一项服务，套餐和价格没有区别。这些叫法的来历，见<a href="/guide/kexue-shangwang-cidian/">科学上网工具小词典</a>。</p>
 
 <h2 id="names">五档套餐的名字</h2>
 <p>四档常规套餐按流量由小到大排列，名字取的是由近及远、由低到高的四个意象；专线档单独成名。</p>

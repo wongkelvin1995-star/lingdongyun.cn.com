@@ -122,7 +122,7 @@ function emit(path, html) {
 const PAGES = pages(h);
 const NAME = { '/': '灵动云官网', '/guide/': '云境阅读', '/faq/': '常见问题', '/privacy/': '隐私政策', '/terms/': '服务条款' };
 for (const p of PAGES) NAME[p.path] = p.h1;
-for (const a of A) NAME[`/guide/${a.slug}.html`] = a.short;
+for (const a of A) NAME[`/guide/${a.slug}/`] = a.short;
 const relNav = (list, title = '相关内容') => `<nav class="rel" aria-label="${title}">
   <h2>${title}</h2>
   <ul>
@@ -203,7 +203,7 @@ emit('/terms/', inner({ path: '/terms/', label: '服务条款', title: '服务�
 /* ---------- 云境阅读：列表页 ---------- */
 {
   const TOPIC = ['选购方法', '价格与性价比', '线路知识', '客户端', '基础概念', '用量估算'];
-  const cards = A.map((a, i) => `<a class="card" href="/guide/${a.slug}.html">
+  const cards = A.map((a, i) => `<a class="card" href="/guide/${a.slug}/">
   <img src="/assets/img/cover-${i + 1}.svg" width="1200" height="675" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(a.alt)}">
   <div class="tx"><span class="tag">${TOPIC[i]}</span><h2>${a.title}</h2><p>${a.keys[0]}</p><span class="more">阅读全文 · 约 ${a.mins} 分钟 →</span></div>
 </a>`).join('\n');
@@ -214,14 +214,14 @@ emit('/terms/', inner({ path: '/terms/', label: '服务条款', title: '服务�
     kw: '机场推荐,专线机场,Clash机场,科学上网工具,灵动云教程,灵动云文章',
     h1: '云境阅读：选机场之前先读这六篇', lede: '每篇只讲一件事：怎么读榜单、怎么算单价、专线差在哪、客户端怎么配、词怎么分、流量怎么估。',
     body: `<div class="grid g2 g3 read">\n${cards}\n</div>\n\n<p>读完想动手，从<a href="/tutorials/">开通教程</a>开始；想直接看价格，去<a href="/pricing/">套餐价格表</a>。</p>`,
-    extraLd: [{ '@type': 'ItemList', itemListElement: A.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/guide/${a.slug}.html`, name: a.title })) }],
+    extraLd: [{ '@type': 'ItemList', itemListElement: A.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/guide/${a.slug}/`, name: a.title })) }],
   };
   emit('/guide/', inner(p));
 }
 
 /* ---------- 文章页 ---------- */
 A.forEach((a, i) => {
-  const path = `/guide/${a.slug}.html`, url = SITE + path, img = `/assets/img/cover-${i + 1}.svg`;
+  const path = `/guide/${a.slug}/`, url = SITE + path, img = `/assets/img/cover-${i + 1}.svg`;
   const body = a.body.replace(/href="\.\.\/#plans"/g, 'href="/pricing/"').replace(/href="\.\.\/#clients"/g, 'href="/clients/"');
   if (/href="\.\.\//.test(body)) throw new Error('relative link left in ' + a.slug);
   const p = { path, title: `${a.short}｜灵动云`, ogTitle: a.title, desc: a.desc, kw: a.kw, ogType: 'article', image: img };
@@ -252,7 +252,7 @@ ${body}
 
 ${h.cta('灵动云：月付 ¥20 起，穿云 IPLC 专线 ¥99/年', '四档流量 100GB 到 1500GB，季付、半年付、年付逐级让利。价格以用户中心结算页为准。', '注册并查看套餐')}
 
-${relNav(A.filter(b => b !== a).map(b => `/guide/${b.slug}.html`), '继续阅读')}
+${relNav(A.filter(b => b !== a).map(b => `/guide/${b.slug}/`), '继续阅读')}
     </div>
   </article>
 </main>
@@ -280,7 +280,7 @@ ${relNav(A.filter(b => b !== a).map(b => `/guide/${b.slug}.html`), '继续阅读
 }
 
 /* ---------- sitemap / robots / IndexNow 密钥 / manifest ---------- */
-const PRIORITY = u => u === '/' ? '1.0' : /^\/(pricing|features|clients|tutorials)\/$/.test(u) ? '0.9' : u.endsWith('.html') ? '0.6' : /^\/(privacy|terms)\/$/.test(u) ? '0.3' : '0.8';
+const PRIORITY = u => u === '/' ? '1.0' : /^\/(pricing|features|clients|tutorials)\/$/.test(u) ? '0.9' : /^\/guide\/.+\/$/.test(u) ? '0.6' : /^\/(privacy|terms)\/$/.test(u) ? '0.3' : '0.8';
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${out.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE}</lastmod><priority>${PRIORITY(u)}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const KEY = readFileSync(join(HERE, 'indexnow-key.txt'), 'utf8').trim();
