@@ -77,6 +77,7 @@ ${p.kw ? `<meta name="keywords" content="${esc(p.kw)}">\n` : ''}${p.noindex ? '<
 ${p.preload ? `<link rel="preload" as="image" href="${p.preload}" fetchpriority="high">\n` : ''}<link rel="stylesheet" href="/assets/css/ink.css">
 ${p.ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': p.ld })}</script>\n` : ''}</head>
 <body>
+<div class="backdrop" aria-hidden="true"><span class="mist"></span></div>
 `;
 }
 function header(cur) {

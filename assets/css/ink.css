@@ -339,3 +339,23 @@ body.lock{overflow:hidden}
   .js .juan .paper{clip-path:none}
   .js .juan .stagger>*{opacity:1;filter:none;transform:none}
 }
+
+/* ---------- 全站动态背景：青玉山水 + 流动云雾（固定在视口，所有页面共用） ---------- */
+html{background:var(--paper)}
+body{background:none}
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--paper)}
+.backdrop::before{content:"";position:absolute;inset:-5%;background:url("../img/lingdongyun-jade-cloud.webp") 50% 55%/cover no-repeat;animation:bg-drift 42s ease-in-out infinite alternate;will-change:transform}
+.backdrop .mist{position:absolute;left:-30%;right:-30%;top:30%;height:46%;background:radial-gradient(45% 80% at 25% 50%,rgba(255,255,255,.85),transparent 70%),radial-gradient(40% 70% at 72% 40%,rgba(255,255,255,.7),transparent 70%);filter:blur(22px);animation:mist 28s ease-in-out infinite alternate;will-change:transform}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,231,.7),rgba(244,241,231,.8))}
+@keyframes bg-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.6%,-1.2%,0)}}
+/* 首屏：底部不再压实色，让首屏图自然融进全站背景 */
+.hero-art{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero::before{background:linear-gradient(180deg,rgba(244,241,231,.9) 0%,rgba(244,241,231,.9) 34%,rgba(244,241,231,.8) 44%,rgba(244,241,231,.42) 58%,rgba(244,241,231,0) 72%)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.5))}
+.plan-cy{background:linear-gradient(150deg,#16302a,#1c5943 60%,#2e7a5c)}
+.tscroll,.post .keys{background:rgba(255,255,255,.66)}
+.callout{background:rgba(230,240,232,.86)}
+@media (min-width:720px){
+  .hero::before{background:linear-gradient(90deg,rgba(244,241,231,.94) 0%,rgba(244,241,231,.92) 36%,rgba(244,241,231,.35) 60%,rgba(244,241,231,0) 78%)}
+  .backdrop::after{background:linear-gradient(180deg,rgba(244,241,231,.74),rgba(244,241,231,.84))}
+}
